@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="معرفی و دانلود برنامه‌های اندرویدی حسین مرتضوی؛ ابزارهای کاربردی، بازی دورهمی و برنامه معنوی.">
+<title>مرکز برنامه‌های حسین مرتضوی</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:'Vazirmatn',Tahoma,sans-serif;
+background:#080a10;color:#f4f4f7;
+line-height:2;overflow-x:hidden
+}
+:root{
+--gold:#e8bd68;
+--gold2:#ffdf9a;
+--muted:#a5a8b5;
+--glass:rgba(255,255,255,.045);
+--line:rgba(255,255,255,.09)
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1100px,92%);margin:auto}
+header{
+padding:18px 0;
+position:sticky;top:0;z-index:10;
+background:rgba(8,10,16,.88);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line)
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;color:var(--gold);font-size:19px}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap}
+.navlinks a{font-size:13px;color:#c5c5cd}
+.navlinks a:hover{color:var(--gold)}
+.hero{
+padding:85px 0 65px;text-align:center;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(190,139,55,.17),transparent 65%),
+radial-gradient(ellipse at 10% 90%,rgba(66,85,150,.10),transparent 55%)
+}
+.eyebrow{
+display:inline-block;padding:5px 17px;
+border:1px solid rgba(232,189,104,.35);
+border-radius:30px;color:var(--gold);
+font-size:12px;margin-bottom:20px
+}
+.hero h1{font-size:clamp(27px,5vw,48px);font-weight:900;line-height:1.6}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:650px;margin:17px auto;font-size:14px}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+padding:11px 23px;border-radius:12px;
+font-weight:700;font-size:13px;transition:.25s
+}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:linear-gradient(135deg,var(--gold2),#bd8b3c);color:#17120a}
+.secondary{border:1px solid var(--line);background:var(--glass)}
+.section-title{text-align:center;margin:35px 0}
+.section-title h2{font-size:25px;color:var(--gold)}
+.section-title p{color:var(--muted);font-size:13px;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-bottom:65px}
+.card{
+background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+border:1px solid var(--line);border-radius:22px;
+padding:23px;transition:.3s;position:relative;overflow:hidden
+}
+.card:hover{transform:translateY(-7px);border-color:rgba(232,189,104,.45)}
+.card-icon{
+width:65px;height:65px;border-radius:19px;
+display:grid;place-items:center;font-size:32px;
+background:rgba(232,189,104,.12);
+border:1px solid rgba(232,189,104,.2);margin-bottom:17px
+}
+.card h3{font-size:18px;margin-bottom:7px}
+.card p{font-size:12px;color:var(--muted);min-height:75px}
+.tag{
+display:inline-block;font-size:10px;
+color:var(--gold);background:rgba(232,189,104,.09);
+padding:3px 11px;border-radius:20px;margin:10px 0 17px
+}
+.card .btn{width:100%;margin-top:8px}
+.details{margin:55px auto}
+.detail-box{
+background:var(--glass);border:1px solid var(--line);
+border-radius:20px;padding:25px;margin-bottom:20px
+}
+.detail-box h3{color:var(--gold);font-size:19px;margin-bottom:12px}
+.detail-box h4{font-size:14px;margin:15px 0 5px}
+.detail-box p,.detail-box li{font-size:13px;color:#c3c5ce}
+.detail-box ul{padding-right:22px}
+.rules{
+background:rgba(232,189,104,.045);
+border-right:3px solid var(--gold);
+padding:12px 17px;border-radius:8px;margin-top:15px
+}
+.stats{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:15px;margin:40px 0
+}
+.stat{
+text-align:center;background:var(--glass);
+border:1px solid var(--line);
+border-radius:17px;padding:20px
+}
+.stat strong{display:block;color:var(--gold);font-size:27px}
+.stat span{font-size:12px;color:var(--muted)}
+.notice{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+footer{
+border-top:1px solid var(--line);
+padding:35px 0;text-align:center;
+background:#06070b
+}
+footer h3{color:var(--gold);font-size:18px}
+footer p{color:var(--muted);font-size:12px;margin:8px}
+footer a{color:var(--gold)}
+.backtop{
+position:fixed;bottom:20px;left:18px;
+background:var(--gold);color:#111;
+border:0;border-radius:50%;width:43px;height:43px;
+font-size:20px;display:grid;place-items:center
+}
+@media(max-width:800px){
+.cards{grid-template-columns:1fr}
+.card p{min-height:auto}
+.hero{padding:60px 0 40px}
+.nav{flex-direction:column}
+.navlinks{justify-content:center;gap:14px}
+}
+@media(max-width:400px){
+.stats{grid-template-columns:1fr}
+}
+</style>
+<!--style-start-->
+<style>
+body>section:not([id]),#datasales,.detail-box,.visit-box{background:linear-gradient(160deg,#171a26,#0d0f17);border:1px solid rgba(232,189,104,.35);border-radius:24px;box-shadow:0 12px 35px rgba(0,0,0,.45)}
+body>section:not([id]){width:92%!important;margin:18px auto!important;padding:18px!important}
+body>section h2{color:#e8bd68}
+body>section:not([id]) img{border:2px solid rgba(232,189,104,.45);border-radius:14px!important}
+#datasales{width:92%;margin:18px auto!important;padding:22px 18px!important}
+#datasales video{max-width:300px!important;border:2px solid rgba(232,189,104,.45);border-radius:18px}
+#datasales ul{list-style:none;padding:0!important}
+#datasales li{background:rgba(255,255,255,.05);border-right:3px solid #e8bd68;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.section-title{margin:45px 0 22px}
+.section-title h2{display:inline-block;padding:6px 24px;border:1px solid rgba(232,189,104,.35);border-radius:40px;background:rgba(232,189,104,.08);font-size:20px}
+.cards{margin-bottom:35px}
+.card{text-align:center;border:1px solid rgba(232,189,104,.3);border-top:4px solid #e8bd68;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.card-icon{margin:0 auto 14px}
+.detail-box{scroll-margin-top:130px}
+.visit-box{max-width:320px;margin:35px auto;padding:18px;text-align:center}
+.visit-box strong{display:block;font-size:34px;color:#ffdf9a}
+</style>
+<!--style-end-->
+</head>
+
+<body>
+<!--certs-start-->
+<section dir="rtl" style="width:100%;max-width:900px;margin:0 auto;padding:12px;box-sizing:border-box;text-align:center">
+<h2>تقدیرنامه‌ها</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start">
+<a href="images/cert-1.png"><img src="images/cert-1.png" alt="تقدیرنامه 1" style="width:100%;height:auto;border-radius:8px"></a>
+<a href="images/cert-2.jpg"><img src="images/cert-2.jpg" alt="تقدیرنامه 2" style="width:100%;height:auto;border-radius:8px"></a>
+<a href="images/cert-3.jpg"><img src="images/cert-3.jpg" alt="تقدیرنامه 3" style="width:100%;height:auto;border-radius:8px"></a>
+<a href="images/cert-4.jpg"><img src="images/cert-4.jpg" alt="تقدیرنامه 4" style="width:100%;height:auto;border-radius:8px"></a>
+</div>
+</section>
+<!--certs-end-->
+<!--datasales-start-->
+<section id="datasales" style="max-width:600px;margin:auto;padding:16px;text-align:center">
+<img src="media/datasales.png" alt="فروش داده" style="width:160px;border-radius:28px">
+<h2>فروش داده</h2>
+<a href="https://cafebazaar.ir/app/?id=ir.datasales12&ref=share" style="display:inline-block;background:#2e9e4f;padding:9px 24px;border-radius:12px">دانلود از بازار</a>
+<video src="media/datasales.mp4" autoplay muted loop playsinline controls style="display:block;width:100%;max-width:360px;margin:16px auto"></video>
+<div style="text-align:right;line-height:2">
+<p><b>فروش داده</b>، ابزاری برای بررسی عملکرد تمام سطوح فروش، از مدیر تا کارشناس.</p>
+<ul style="padding-right:22px">
+<li><b>مدیرعامل:</b> بررسی عملکرد فروش سرپرستان</li>
+<li><b>سرپرست:</b> بررسی عملکرد فروش کارشناسان</li>
+<li>آمار دقیق فروش و حجم فروش</li>
+<li>مقایسه عملکرد و مشاهده روند رشد یا کاهش</li>
+<li>شناسایی نقاط قوت و ضعف</li>
+</ul>
+<p style="text-align:center"><b>بررسی دقیق عملکرد فروش، در یک نگاه</b></p>
+</div>
+<a href="https://www.aparat.com/v/pal46zr" style="color:#ffdf9a">▶ فیلم آموزش در آپارات</a>
+</section>
+<!--datasales-end-->
+
+<header>
+<div class="container nav">
+<div class="logo">✦ HOSSEIN MORTAZAVI</div>
+<nav class="navlinks">
+<a href="#home">خانه</a>
+<a href="#apps">برنامه‌ها</a>
+<a href="#details">راهنمای برنامه‌ها</a>
+<a href="#about">درباره ما</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+<div class="eyebrow">دنیای اپلیکیشن‌های اختصاصی</div>
+<h1>به دنیای <span>برنامه‌های من</span> خوش آمدید</h1>
+<p>
+مجموعه‌ای از برنامه‌های کاربردی، سرگرم‌کننده و متفاوت
+برای ساده‌تر کردن زندگی و ساختن لحظاتی جذاب‌تر.
+برنامه مورد علاقه‌ات را انتخاب کن و از بازار دریافت کن.
+</p>
+<div class="hero-actions">
+<a href="#apps" class="btn primary">مشاهده برنامه‌ها ↓</a>
+<a href="#about" class="btn secondary">درباره سازنده</a>
+</div>
+</div>
+</section>
+
+<main class="container">
+
+<div class="section-title" id="apps">
+<h2>✦ محصولات و برنامه‌ها</h2>
+<p>سه تجربه متفاوت در یک مجموعه</p>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="card-icon">📒</div>
+<h3>فروشنده حرفه‌ای منار</h3>
+<span class="tag">مدیریت فروش و انبار</span>
+<p>
+یک دفتر مدیریت فارسی برای ثبت کالا، سفارش، خرید، فروش،
+مشتریان، بدهی‌ها و گزارش‌های مالی کسب‌وکار شما.
+</p>
+<a class="btn primary" target="_blank" rel="noopener"
+href="https://cafebazaar.ir/app/?id=ir.daftarman3di&ref=share">
+دانلود از بازار
+</a>
+<a class="btn secondary" href="#seller">معرفی و قوانین</a>
+</article>
+
+<article class="card">
+<div class="card-icon">🕵️</div>
+<h3>بازی دورهمی جاسوس</h3>
+<span class="tag">سرگرمی و دورهمی</span>
+<p>
+یک بازی گروهی هیجان‌انگیز برای ۳ تا ۱۶ نفر؛
+با نقش‌های مخفی، کلمات و تلاش برای شناسایی جاسوس.
+</p>
+<a class="btn primary" target="_blank" rel="noopener"
+href="https://cafebazaar.ir/app/?id=com.hosseinmortazavi.jasosbazi&ref=share">
+دانلود از بازار
+</a>
+<a class="btn secondary" href="#spy">معرفی و قوانین</a>
+</article>
+
+<article class="card">
+<div class="card-icon">🌹</div>
+<h3>فال نیت امام رضا (ع)</h3>
+<span class="tag">معنوی و قرآنی</span>
+<p>
+تجربه‌ای معنوی با امکان جهت‌یابی حرم مطهر رضوی و قبله
+و مشاهده نتیجه نیت بر اساس محتوای قرآنی برنامه.
+</p>
+<a class="btn primary" target="_blank" rel="noopener"
+href="https://cafebazaar.ir/app/?id=com.razavirah.emam&ref=share">
+دانلود از بازار
+</a>
+<a class="btn secondary" href="#imam">معرفی و قوانین</a>
+</article>
+
+</div>
+
+<div class="section-title" id="details">
+<h2>راهنما و قوانین استفاده</h2>
+<p>قبل از استفاده از هر برنامه، توضیحات آن را مطالعه کنید.</p>
+</div>
+
+<section class="details">
+
+<div class="detail-box" id="seller">
+<h3>📒 فروشنده حرفه‌ای منار</h3>
+<p>
+این برنامه برای مدیریت ساده‌تر کسب‌وکارهای کوچک و متوسط طراحی شده است.
+اطلاعات کالا، سفارش‌ها، خریدها، مشتریان و گردش موجودی را در یک محیط فارسی مدیریت کنید.
+</p>
+<h4>امکانات برنامه</h4>
+<ul>
+<li>ثبت و ویرایش کالا، قیمت و موجودی</li>
+<li>ثبت سفارش و محاسبه خودکار مبلغ بر اساس وزن و قیمت</li>
+<li>ثبت پرداختی و مانده بدهی مشتریان</li>
+<li>مدیریت خریدها و تصاویر فاکتورها</li>
+<li>گزارش روزانه، ماهانه و سالانه</li>
+<li>پشتیبان‌گیری و بازیابی اطلاعات</li>
+<li>نمایش موقعیت مشتری روی نقشه</li>
+</ul>
+<div class="rules">
+<h4>قوانین و نکات مهم</h4>
+<ul>
+<li>اطلاعات کالا و قیمت‌ها را با دقت ثبت کنید.</li>
+<li>پس از ثبت سفارش، مبلغ و وزن را بررسی کنید.</li>
+<li>به‌صورت منظم از اطلاعات خود نسخه پشتیبان تهیه کنید.</li>
+<li>از اطلاعات پشتیبان در محل امن نگهداری کنید.</li>
+<li>مسئولیت صحت اطلاعات ثبت‌شده بر عهده کاربر است.</li>
+</ul>
+</div>
+</div>
+
+<div class="detail-box" id="spy">
+<h3>🕵️ بازی دورهمی جاسوس</h3>
+<p>
+یک بازی اجتماعی برای جمع دوستان و خانواده که در آن یک نفر به‌صورت
+تصادفی جاسوس می‌شود و باید با دقت و هوشمندی از میان صحبت‌های دیگران
+کلمه اصلی را حدس بزند.
+</p>
+<h4>روش بازی</h4>
+<ul>
+<li>تعداد بازیکنان را بین ۳ تا ۱۶ نفر انتخاب کنید.</li>
+<li>نام بازیکنان را وارد کنید.</li>
+<li>دسته کلمات مناسب را انتخاب کنید.</li>
+<li>گوشی را به ترتیب به بازیکنان بدهید تا کارت خود را ببینند.</li>
+<li>با پرسش و پاسخ، جاسوس را شناسایی کنید.</li>
+<li>از تایمر قابل تنظیم برای مدیریت زمان استفاده کنید.</li>
+</ul>
+<div class="rules">
+<h4>قوانین بازی</h4>
+<ul>
+<li>هر بازیکن باید اطلاعات کارت خود را مخفی نگه دارد.</li>
+<li>نشان دادن کارت به دیگران ممنوع است.</li>
+<li>بازیکنان نباید مستقیماً کلمه اصلی را افشا کنند.</li>
+<li>جاسوس باید با دقت به صحبت‌ها گوش دهد و هویت کلمه را حدس بزند.</li>
+<li>رعایت نوبت و احترام به دیگر بازیکنان ضروری است.</li>
+</ul>
+</div>
+</div>
+
+<div class="detail-box" id="imam">
+<h3>🌹 فال نیت امام رضا (ع)</h3>
+<p>
+برنامه‌ای با فضای معنوی و طراحی اختصاصی برای تمرکز بر نیت،
+همراه با قطب‌نمای جهت حرم مطهر رضوی و قبله و مشاهده محتوای قرآنی.
+</p>
+<h4>ویژگی‌ها</h4>
+<ul>
+<li>انتخاب موضوع نیت</li>
+<li>نمایش محتوای مرتبط از قرآن کریم همراه با ترجمه</li>
+<li>قطب‌نمای جهت حرم مطهر امام رضا (ع)</li>
+<li>راهنمای جهت قبله</li>
+<li>محیطی ساده برای تمرکز و آرامش</li>
+</ul>
+<div class="rules">
+<h4>قوانین و نکات مهم</h4>
+<ul>
+<li>استفاده از برنامه باید با آرامش و احترام انجام شود.</li>
+<li>محتوای برنامه را به‌عنوان ابزار تأمل معنوی در نظر بگیرید.</li>
+<li>نتایج برنامه پیشگویی قطعی یا تضمین‌کننده آینده نیستند.</li>
+<li>این برنامه نباید جایگزین عقل، مشورت و تصمیم‌گیری مسئولانه شود.</li>
+<li>محتوای برنامه را نباید بدون بررسی به امام رضا (ع) نسبت داد.</li>
+</ul>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<!--counter-start-->
+<div class="visit-box"><span>👁️ تعداد بازدید سایت</span><strong id="visits">…</strong></div>
+<script>
+(function(){
+var seen=false;try{seen=sessionStorage.getItem('v')}catch(e){}
+fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/hm3784-application-black/visits')
+.then(function(r){return r.json()})
+.then(function(d){document.getElementById('visits').textContent=d.value.toLocaleString('fa-IR');try{sessionStorage.setItem('v','1')}catch(e){}})
+.catch(function(){document.getElementById('visits').textContent='—'});
+})();
+</script>
+<!--counter-end-->
+<footer id="about">
+<div class="container">
+<h3>✦ حسین مرتضوی</h3>
+<p>توسعه‌دهنده برنامه‌های اندرویدی</p>
+<p>ایده، طراحی و توسعه با هدف ساخت تجربه‌های بهتر</p>
+<p>
+<a href="https://hosseinmortazavi3784-rgb.github.io/application-black/">
+مشاهده نشانی رسمی سایت
+</a>
+</p>
+<p>© تمامی حقوق محتوای اختصاصی این مجموعه محفوظ است.</p>
+</div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="بازگشت به بالا">↑</button>
+
+<!--offer-start-->
+<a href="https://cafebazaar.ir/app/?id=ir.datasales12&ref=share" target="_blank" rel="noopener" dir="rtl"
+ style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#e53935;color:#fff;padding:10px 16px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;text-align:center;font-family:sans-serif;line-height:1.7">
+<small>⭐ پیشنهاد ویژه</small><br><b>فروش داده</b><br><small>دانلود از بازار</small>
+</a>
+<!--offer-end-->
+</body>
+</html>
+
